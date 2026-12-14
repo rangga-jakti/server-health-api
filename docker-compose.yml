@@ -3,7 +3,7 @@ services:
     image: postgres:15
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
       POSTGRES_DB: server_health
     ports:
       - "5433:5432"
@@ -20,8 +20,8 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/server_health
-      SECRET_KEY: supersecretkey123
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?required}@db:5432/server_health
+      SECRET_KEY: ${SECRET_KEY:?required}
       ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 30
     depends_on:
