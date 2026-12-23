@@ -1,14 +1,14 @@
 # 🖥️ Server Health Monitor API
 
-A REST API built with FastAPI to monitor Linux/Windows server health in real-time — CPU, RAM, Disk, and Processes.
+A REST API built with FastAPI to monitor Linux/Windows server health in real-time - CPU, RAM, Disk, and Processes.
 
 ## 🚀 Tech Stack
 
-- **FastAPI** — Modern Python web framework
-- **PostgreSQL** — Database for metric history
-- **SQLAlchemy** — ORM
-- **JWT Auth** — Secure endpoint access
-- **psutil** — System metrics collector
+- **FastAPI** - Modern Python web framework
+- **PostgreSQL** - Database for metric history
+- **SQLAlchemy** - ORM
+- **JWT Auth** - Secure endpoint access
+- **psutil** - System metrics collector
 
 ## 📡 Endpoints
 
@@ -20,6 +20,7 @@ A REST API built with FastAPI to monitor Linux/Windows server health in real-tim
 | GET | `/metrics/ram` | RAM usage | ✅ |
 | GET | `/metrics/disk` | Disk usage | ✅ |
 | GET | `/metrics/processes` | Top 10 processes by CPU | ✅ |
+| GET | `/metrics/network` | Network counters and active connections | ✅ |
 | GET | `/metrics/summary` | All metrics at once + save to DB | ✅ |
 | GET | `/metrics/history` | Last 20 metric records | ✅ |
 
@@ -89,3 +90,15 @@ server-health-api/
 ├── .env
 ├── requirements.txt
 └── README.md
+## Tests
+
+```bash
+pip install -r requirements.txt pytest httpx
+pytest -q
+```
+
+GitHub Actions runs the tests on Python 3.11 and 3.12. Set `ENABLE_SCHEDULER=false` when running tests or a second API instance that should not collect metrics every five minutes.
+
+## License
+
+MIT. See `LICENSE`.
